@@ -39,7 +39,9 @@ try {
   console.log(`  ${item.category} / ${item.name}`);
   const png = await fetch(item.img);
   if (!png.ok) throw new Error(`정리본 이미지를 못 읽음 ${png.status}`);
-  if (flag !== '--no-plan') {
+  if (flag !== '--no-plan' && c.items.length < 1) {
+    console.log('- 코디 짜기 건너뜀 (옷이 2벌 이상일 때만 짤 수 있어요)');
+  } else if (flag !== '--no-plan') {
     const { plan } = await step('코디 짜기', () => call('plan', {}));
     console.log(`  코디 ${plan.outfits.length}개`);
   }
