@@ -1,6 +1,8 @@
-# 구조 안내 (AI 코딩 에이전트와 개발자용)
+# AGENTS.md
 
-이 저장소를 고치는 사람이나 AI 코딩 에이전트(Claude Code, Codex, Cursor 등)가 먼저 읽는 문서입니다. 설치 안내는 README.md에 있습니다.
+이 저장소를 고치는 AI 코딩 에이전트(Claude Code, Codex, Cursor 등)가 먼저 읽는 문서입니다. 사람용 설치 안내는 README.md에 있습니다.
+
+**고치기 전에 아래 '지켜야 할 규칙'을 읽고, 고친 뒤에는 `node scripts/check.mjs`가 OK인지 확인하세요.**
 
 ## 한 줄 요약
 
