@@ -48,6 +48,7 @@ try {
   await step('예시 옷 지우기', () => call('delete', { id }));
   id = null;
   console.log('OK');
+  process.exit(0); // fetch 연결이 남아 있으면 node 가 안 끝나서 명시적으로 종료
 } catch (e) {
   console.error('✗', e.message);
   if (id) await call('delete', { id }).catch(() => {});
