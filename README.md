@@ -75,12 +75,13 @@
 
 ## 내 마음대로 고치기
 
-이 저장소를 Claude Code 같은 코딩 에이전트로 열고 원하는 걸 말하면 돼요. 예: "옷 종류에 '운동복'을 추가해 줘", "사진 배경을 흰색 대신 연회색으로 해 줘".
+이 저장소를 Claude Code 같은 코딩 에이전트로 열고 원하는 걸 말하면 돼요. 처음에 "docs/ARCHITECTURE.md 먼저 읽고 시작해"라고 해 주세요. 파일 구조, 저장 방식, 깨지면 안 되는 규칙, 고친 뒤 확인하는 법이 거기 있어요. 예: "옷 종류에 '운동복'을 추가해 줘", "사진 배경을 흰색 대신 연회색으로 해 줘".
 
 - `index.html`: 화면 전부 (빌드 없음)
 - `api/upload.js`: 사진 받기, 태그 붙이기, 다림질 사진 만들기
 - `api/plan.js`: 코디, 부족한 옷, 여행 짐 짜기 (프롬프트가 여기 있어요)
 - `api/_lib.js`: 비밀번호 확인, 모델 호출, 저장
+- 고친 뒤 점검: `node scripts/smoke.mjs https://내앱.vercel.app '비밀번호'` (예시 옷 한 벌을 올렸다 지워요. 약 40원)
 - 모델 바꾸기: 환경 변수 `CLOSET_IMG_MODEL`, `CLOSET_TAG_MODEL`, `CLOSET_PLAN_MODEL`(OpenRouter), `CLOSET_PLAN_MODEL_OPENAI`
 
 ## 알아 둘 것

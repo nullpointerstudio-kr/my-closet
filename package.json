@@ -2,5 +2,13 @@
  "name": "closet-nangman",
  "private": true,
  "type": "module",
- "dependencies": { "@vercel/blob": "^1.0.0" }
+ "dependencies": {
+  "@vercel/blob": "^1.0.0"
+ },
+ "scripts": {
+  "smoke": "node scripts/smoke.mjs"
+ },
+ "engines": {
+  "node": ">=18"
+ }
 }
