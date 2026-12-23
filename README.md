@@ -26,7 +26,7 @@
 
 ## 1. 내 계정에 올리기 (5분)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsdkfile%2Fmy-closet&project-name=my-closet&repository-name=my-closet&env=OPENAI_API_KEY,CLOSET_PASS&envDescription=OPENAI_API_KEY%EB%8A%94%20%EC%82%AC%EC%A7%84%20%EC%A0%95%EB%A6%AC%EC%9A%A9%2C%20CLOSET_PASS%EB%8A%94%2012%EC%9E%90%20%EC%9D%B4%EC%83%81%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8&envLink=https%3A%2F%2Fgithub.com%2Fsdkfile%2Fmy-closet%23%EC%A4%80%EB%B9%84%EB%AC%BC&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnullpointerstudio-kr%2Fmy-closet&project-name=my-closet&repository-name=my-closet&env=OPENAI_API_KEY,CLOSET_PASS&envDescription=OPENAI_API_KEY%EB%8A%94%20%EC%82%AC%EC%A7%84%20%EC%A0%95%EB%A6%AC%EC%9A%A9%2C%20CLOSET_PASS%EB%8A%94%2012%EC%9E%90%20%EC%9D%B4%EC%83%81%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8&envLink=https%3A%2F%2Fgithub.com%2Fnullpointerstudio-kr%2Fmy-closet%23%EC%A4%80%EB%B9%84%EB%AC%BC&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%5D)
 
 1. 위 **Deploy** 버튼을 누르고 GitHub로 로그인해요.
 2. 저장소 이름은 그대로 두고 다음으로 넘어가요. 내 GitHub에 복사본이 생겨요.
