@@ -1,5 +1,6 @@
 import { authed, loadItems, loadPlan, savePlan, claude, slim, cleanIds, readBody } from './_lib.js';
 export const config = { maxDuration: 300 };
+const MAX_OUTFITS = 12; // 바꾸면 README '할 수 있는 것'의 개수도 같이 고친다
 // 본문: {}  → 코디+부족한 옷 다시 짜기 / { trip: "도쿄 3박 4일, 12월" } → 여행 짐 추가 / { removeTrip: "..." }
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
@@ -32,9 +33,9 @@ export default async function handler(req, res) {
         'JSON 하나만 답해: {"outfits":[{"title":"예: 코듀로이 자켓, 올블랙","desc":"두 문장 이내",' +
         '"occasion":"출근|데이트|주말|여행|모임 중","itemIds":[...]}],' +
         '"gaps":[{"item":"없는 옷","why":"이게 있으면 코디가 몇 개 더 늘어나는지 근거","pairsWith":[id...]}]}. ' +
-        '코디는 가능한 만큼 최대 12개, 각 코디는 상의(또는 니트)+하의+신발을 기본으로, 계절이 맞게. ' +
+        `코디는 가능한 만큼 최대 ${MAX_OUTFITS}개,` + ' 각 코디는 상의(또는 니트)+하의+신발을 기본으로, 계절이 맞게. ' +
         'itemIds, pairsWith 는 반드시 옷장의 id 만. 한국어 문장은 쉬운 존댓말(~요)로, 가운데점 문자는 쓰지 마.');
-      plan.outfits = cleanIds(r.outfits, ids);
+      plan.outfits = cleanIds(r.outfits, ids).slice(0, MAX_OUTFITS); // 프롬프트만으로는 개수가 보장되지 않아 서버에서 자른다
       plan.gaps = (r.gaps || []).map(g => ({ ...g, pairsWith: (g.pairsWith || []).filter(i => ids.has(i)) }));
       plan.updatedAt = new Date().toISOString();
     }

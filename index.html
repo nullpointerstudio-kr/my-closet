@@ -129,7 +129,7 @@ async function api(path,body){
 }
 function loginView(msg){
   $('#root').innerHTML=`<div class="login"><h1>내 옷장</h1><p>${esc(msg||'비밀번호를 넣어 주세요')}</p>
-  <input class="field" id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호"><button class="btn" id="go">들어가기</button></div>`;
+  <input class="field" id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호"><button class="btn" id="go">들어가기</button></div>`;
   const go=async()=>{localStorage.setItem('closet-pass',$('#pw').value.trim());try{await load();shell()}catch(e){loginView(e.message)}};
   $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
 }

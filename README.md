@@ -17,12 +17,12 @@
 
 1. GitHub 계정
 2. Vercel 계정 (무료 Hobby 플랜으로 됩니다. GitHub로 가입하면 편해요)
-3. OpenAI API 키: https://platform.openai.com/api-keys 에서 만들고, 결제 수단을 등록해 두세요.
+3. OpenAI API 키: https://platform.openai.com/api-keys 에서 만들어요. **결제 수단을 먼저 등록하세요.** 등록 안 하면 첫 사진에서 401이나 429 오류가 나요.
 4. (선택) OpenRouter API 키: 코디를 Claude가 짜게 하고 싶을 때만 필요해요. 없으면 OpenAI 키 하나로 GPT가 짭니다.
 
 ## 비용
 
-옷 한 벌에 약 40원입니다. 사진 정리(gpt-image-2.5-sunburst, 1024 크기 medium)가 입력 1,536 토큰, 출력 439 토큰이고, 2026년 12월 OpenAI 단가로 약 $0.026입니다. 100벌을 넣으면 4천 원 정도예요. 코디를 Claude(claude-sonnet-5.6)로 짜면 옷 100벌 기준 한 번에 100원 안쪽입니다(단가로 계산한 값). GPT로 짜면 더 싸요.
+옷 한 벌에 약 40원입니다. 사진 정리(gpt-image-2.5-sunburst, 1024 크기 medium)가 입력 1,536 토큰, 출력 439 토큰이고, 2026년 12월 OpenAI 단가로 약 $0.026입니다. 100벌을 넣으면 4천 원 정도예요. 모델 단가가 바뀌면 이 금액도 달라져요. 코디를 Claude(claude-sonnet-5.6)로 짜면 옷 100벌 기준 한 번에 100원 안쪽입니다(단가로 계산한 값). GPT로 짜면 더 싸요.
 
 ## 1. 내 계정에 올리기 (5분)
 
@@ -81,7 +81,7 @@
 - `api/upload.js`: 사진 받기, 태그 붙이기, 다림질 사진 만들기
 - `api/plan.js`: 코디, 부족한 옷, 여행 짐 짜기 (프롬프트가 여기 있어요)
 - `api/_lib.js`: 비밀번호 확인, 모델 호출, 저장
-- 고친 뒤 점검: `node scripts/smoke.mjs https://내앱.vercel.app '비밀번호'` (예시 옷 한 벌을 올렸다 지워요. 약 40원)
+- 고친 뒤 점검: 이 저장소를 내 컴퓨터에 받고(Node 18 이상 필요) `node scripts/check.mjs`를 먼저 해요. 돈이 안 들어요. 배포한 뒤에는 `npm i` 하고 `node scripts/smoke.mjs https://내앱.vercel.app '비밀번호'`로 실제 앱을 점검해요. 예시 옷 한 벌을 올렸다 지우고(약 40원), 코디를 새로 짜서 기존 코디 목록이 바뀌어요.
 - 모델 바꾸기: 환경 변수 `CLOSET_IMG_MODEL`, `CLOSET_TAG_MODEL`, `CLOSET_PLAN_MODEL`(OpenRouter), `CLOSET_PLAN_MODEL_OPENAI`
 
 ## 알아 둘 것

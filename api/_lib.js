@@ -1,4 +1,4 @@
-// 공통: 인증, OpenAI(태그·플랫레이), OpenRouter(Claude), Blob 저장
+// 공통: 인증, OpenAI(태그, 플랫레이), OpenRouter(Claude), Blob 저장
 import { put, list, del } from '@vercel/blob';
 import { timingSafeEqual, createHash } from 'node:crypto';
 
@@ -10,9 +10,9 @@ const FIELDS = ['id', 'name', 'category', 'color', 'season', 'style', 'warmth', 
 const h = s => createHash('sha256').update(String(s)).digest();
 // 비밀번호는 12자 이상만 허용: 요청 횟수 제한이 없어서 짧은 숫자 비밀번호는 대입 공격으로 뚫린다
 export function authed(req, res) {
-  const pass = process.env.CLOSET_PASS || '';
+  const pass = (process.env.CLOSET_PASS || '').trim(); // 환경 변수 끝 공백·줄바꿈 때문에 영영 안 맞는 일 방지 (화면도 trim 함)
   if (pass.length < 12) { res.status(500).json({ error: 'CLOSET_PASS 를 12자 이상으로 설정해 주세요' }); return false; }
-  if (!timingSafeEqual(h(req.headers['x-closet-pass'] || ''), h(pass))) { res.status(401).json({ error: '비밀번호가 틀렸어요' }); return false; }
+  if (!timingSafeEqual(h(String(req.headers['x-closet-pass'] || '').trim()), h(pass))) { res.status(401).json({ error: '비밀번호가 틀렸어요' }); return false; }
   return true;
 }
 
@@ -87,6 +87,7 @@ export async function claude(prompt) {
   return JSON.parse(m[0]);
 }
 
+// 옷 사진과 meta 는 옷마다 새 id 경로라 덮어쓸 일이 없다. 같은 경로를 다시 쓰는 데이터(계획 등)는 savePlan 방식을 써라.
 export const putFile = (path, body, type) =>
   put(path, body, { access: 'public', contentType: type, addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 0 });
 
